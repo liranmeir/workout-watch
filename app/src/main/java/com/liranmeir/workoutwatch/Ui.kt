@@ -1,6 +1,7 @@
 package com.liranmeir.workoutwatch
 
 import android.os.SystemClock
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -169,7 +170,7 @@ private fun StepScreen(w: Screen.Workout, vm: WorkoutViewModel, vibrate: () -> U
             "${w.doneCount}/${w.steps.size} · ${step.section}" + if (step.done) " · ✓" else "",
             fontSize = 11.sp,
             color = if (step.done) Done else MaterialTheme.colors.onSurfaceVariant,
-            modifier = Modifier.pointerInput(Unit) { detectTapGesturesCompat(onList) },
+            modifier = Modifier.clickable(onClick = onList),
         )
         Text(
             step.name,
@@ -212,10 +213,6 @@ private fun StepScreen(w: Screen.Workout, vm: WorkoutViewModel, vibrate: () -> U
         }
     }
 }
-
-/** Tap helper without pulling in another dependency. */
-private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectTapGesturesCompat(onTap: () -> Unit) =
-    androidx.compose.foundation.gestures.detectTapGestures(onTap = { onTap() })
 
 @Composable
 private fun SmallButton(label: String, onClick: () -> Unit) {

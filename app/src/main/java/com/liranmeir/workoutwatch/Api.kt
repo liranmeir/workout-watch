@@ -12,7 +12,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
 
-/* Client for the workout-tracker watch API (/api/watch/*, see docs/watch-api.md there). */
+// Client for the workout-tracker watch API (/api/watch/..., see docs/watch-api.md there).
 
 @Serializable
 data class WorkoutItem(val id: Int, val name: String, val day: String? = null, val today: Boolean = false)
